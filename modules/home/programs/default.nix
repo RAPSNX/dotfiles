@@ -1,10 +1,13 @@
 { pkgs, ... }:
 {
   home.packages = builtins.attrValues {
-    # Audio
     inherit (pkgs)
+      # Audio
       spek
       vlc
+
+      # Image tools
+      loupe
 
       # Screenshot / Recording
       wf-recorder
@@ -28,5 +31,14 @@
       # Keyboard
       zmk-studio
       ;
+  };
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "image/png" = "org.gnome.Loupe.desktop";
+      "image/jpeg" = "org.gnome.Loupe.desktop";
+      "image/webp" = "org.gnome.Loupe.desktop";
+      "image/gif" = "org.gnome.Loupe.desktop";
+    };
   };
 }

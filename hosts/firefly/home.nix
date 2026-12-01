@@ -17,6 +17,7 @@
 
     apparmor-gen = [
       config.programs.chromium.finalPackage
+      pkgs.loupe
       pkgs.obsidian
     ];
 
