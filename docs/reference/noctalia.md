@@ -25,7 +25,7 @@ Noctalia additionally enables clipboard history, keyboard layout indicator and s
 
 ## Wallpapers
 
-Noctalia manages wallpapers directly. The declarative configuration supplies `minimal-space.jpg` as the global fallback; use Noctalia's wallpaper picker to assign images to individual outputs. Those per-output selections are stored in Noctalia's state directory and persist across rebuilds.
+Noctalia shuffles each connected display at startup using images from `~/.local/share/wallpapers` and its subdirectories. The repository wallpapers are available in the `dotfiles` subdirectory.
 
 ## Shell shortcuts
 

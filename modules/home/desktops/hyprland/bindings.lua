@@ -57,6 +57,30 @@ local function exit_mode(keys)
   bind(keys, sequence(clear_notification(), submap("reset")), "Exit mode")
 end
 
+local function toggle_firefox()
+  local current = hl.get_active_workspace()
+  if not current then
+    return
+  end
+
+  local firefox
+  for _, window in ipairs(hl.get_windows()) do
+    if window.mapped and window.class:lower() == "firefox" then
+      if window.workspace and window.workspace.id == current.id then
+        if current.id ~= 3 then
+          hl.dispatch(move({ workspace = "3", window = window, follow = false }))
+        end
+        return
+      end
+      firefox = firefox or window
+    end
+  end
+
+  if firefox then
+    hl.dispatch(move({ workspace = current, window = firefox, follow = true }))
+  end
+end
+
 bind("SUPER + RETURN", exec("alacritty"), "Open terminal")
 bind("SUPER + E", exec("noctalia msg panel-toggle launcher"), "Open launcher")
 bind("SUPER + P", exec("noctalia msg panel-toggle session"), "Open session panel")
@@ -179,7 +203,11 @@ hl.define_submap("windows", function()
   }) do
     one_shot(item[1], move({ workspace = item[2] }), item[3])
   end
-  one_shot("B", exec("toggleFirefox"), "Toggle Firefox")
+  bind("B", function()
+    hl.dispatch(clear_notification())
+    toggle_firefox()
+    hl.dispatch(submap("reset"))
+  end, "Toggle Firefox")
   exit_mode("RETURN")
   exit_mode("ESCAPE")
 end)

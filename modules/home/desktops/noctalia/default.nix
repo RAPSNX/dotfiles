@@ -86,7 +86,7 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    home.file.".local/share/wallpapers/.keep".text = "";
+    home.file.".local/share/wallpapers/dotfiles".source = ../../../../extra/wallpapers;
 
     xdg.dataFile = {
       "noctalia/plugins/hypr-submap/plugin.toml".source = ./plugins/hypr-submap/plugin.toml;
@@ -139,10 +139,14 @@ in
           builtin = "Catppuccin";
         };
 
+        hooks.started = "${lib.getExe' config.programs.noctalia.package "noctalia"} msg wallpaper-random";
+
         wallpaper = {
           enabled = true;
           fill_mode = "crop";
           directory = "${config.home.homeDirectory}/.local/share/wallpapers";
+          per_monitor_directories = true;
+          automation.recursive = true;
           default.path = "${../../../../extra/wallpapers/minimal-space.jpg}";
         };
 
@@ -181,7 +185,7 @@ in
             screen-off = {
               timeout = 3600;
               action = "screen_off";
-              enabled = false; # TODO: This will crash swaylock, need a fix for proper locking
+              enabled = externalLockCommand == null;
             };
           };
         };

@@ -13,7 +13,8 @@ let
   mkLuaArgs = args: { _args = args; };
   startHook = mkLuaInline ''
     function()
-      hl.exec_cmd(${toLua "[ workspace special:scratchy silent ] alacritty -t scratchy"})
+      hl.exec_cmd("alacritty -t scratchy", { workspace = "special:scratchy silent" })
+      hl.exec_cmd("sleep 2 && exec chromium --profile-directory=Default --app-id=dlgohinmglaoopaiplliaecdpmnepmga", { workspace = "special:aux silent" })
       ${lib.concatMapStringsSep "\n      " (cmd: "hl.exec_cmd(${toLua cmd})") cfg.autostart}
     end
   '';
@@ -46,10 +47,7 @@ in
     };
   };
 
-  imports = [
-    ./keybinds.nix
-    ./assertions.nix
-  ];
+  imports = [ ./assertions.nix ];
 
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
@@ -61,6 +59,7 @@ in
         wayland.windowManager.hyprland = {
           enable = true;
           configType = "lua";
+          extraLuaFiles.bindings = ./bindings.lua;
 
           inherit (cfg) package;
 

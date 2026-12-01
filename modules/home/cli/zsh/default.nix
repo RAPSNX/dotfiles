@@ -78,7 +78,6 @@
         kk = "sofka";
         kns = "kubectl ns";
         selc = "source selc_";
-        devbox-proxy = "source devbox-proxy_";
 
         pett = "pet clip -t";
         petc = "pet  -t";
