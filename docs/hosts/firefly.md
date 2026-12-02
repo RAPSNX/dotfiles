@@ -111,21 +111,14 @@ Comma-separated list of URLs:
 
 ### Application memory containment
 
-Home Manager installs systemd user drop-ins for desktop applications on
-Firefly. The `app-*` drop-ins set a 35% memory pressure threshold for systemd-oomd.
-Firefox is additionally throttled above
-10 GB of memory, limited to 14 GB of memory, and limited to 1 GB of swap.
-
-The limits apply to newly started applications. Restart affected applications
-or the desktop session after switching the Home Manager configuration.
-
-Verify the active policy with:
+Ubuntu's systemd-oomd monitors memory pressure for the user session. When
+Noctalia launches Firefox as a systemd user service, Firefox is throttled
+above 10 GB of RAM and capped at 14 GB of RAM and 1 GB of swap.
 
 ```bash
 oomctl dump
 systemctl --user show '<firefox-unit>' \
-  -p MemoryHigh -p MemoryMax -p MemorySwapMax \
-  -p ManagedOOMMemoryPressure -p OOMPolicy
+  -p MemoryHigh -p MemoryMax -p MemorySwapMax
 ```
 
 ### GTK Theme
