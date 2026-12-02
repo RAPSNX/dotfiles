@@ -1,0 +1,21 @@
+id = "rapsnx/snippets"
+name = "Snippets"
+version = "1.0.0"
+plugin_api = 24
+author = "rapsnx"
+license = "MIT"
+description = "Search saved snippets and copy them to the clipboard"
+
+[[setting]]
+key = "search_command"
+type = "string"
+label_key = "search_command.label"
+default = ""
+advanced = true
+
+[[launcher_provider]]
+id = "search"
+entry = "launcher.luau"
+prefix = "snip"
+glyph = "clipboard"
+debounce_ms = 80
