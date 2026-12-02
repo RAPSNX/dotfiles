@@ -20,6 +20,7 @@
         systemLoad.enable = true;
         enable = true;
         windowsReboot.enable = true;
+        polkitAgent = false;
       };
 
       hyprland = {

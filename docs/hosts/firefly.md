@@ -13,8 +13,8 @@ rsync -av --update  ~/.mozilla/firefox/default ~/Nextcloud/Home/Backups/firefox_
 
 Firefly operates on Ubuntu with Home Manager managing the desktop environment for user `raphaelgroemmer`. To ensure stability and seamless GNOME fallback, responsibilities are cleanly divided:
 
-For the MHz/load bar, process dropdown, and incident capture, see
-[Noctalia monitoring](../reference/noctalia.md#firefly-load-monitoring).
+The Noctalia bar shows CPU frequency and load, with a process dropdown.
+Run `firefly-system-capture --help` for incident capture options.
 
 | Subsystem | Managed by | Description |
 |---|---|---|
@@ -112,8 +112,8 @@ Comma-separated list of URLs:
 ### Application memory containment
 
 Home Manager installs systemd user drop-ins for desktop applications on
-Firefly. All `app-*` services and scopes become systemd-oomd candidates after
-20 seconds above 35% memory pressure. Firefox is additionally throttled above
+Firefly. The `app-*` drop-ins set a 35% memory pressure threshold for systemd-oomd.
+Firefox is additionally throttled above
 10 GB of memory, limited to 14 GB of memory, and limited to 1 GB of swap.
 
 The limits apply to newly started applications. Restart affected applications
@@ -175,17 +175,15 @@ vulkaninfo --summary 2>/dev/null | grep -E "deviceName|driverName"
 
 ## Screen Locking
 
-Firefly uses the Ubuntu-managed `/usr/bin/swaylock`, rather than a Nix-built
-locker.
-Verify the native locker after switching:
+Firefly uses Ubuntu's `/usr/bin/swaylock`. Hypridle forwards logind lock requests
+to swaylock in the Hyprland session.
 
 ```bash
 readlink -f /usr/bin/swaylock
 /usr/bin/swaylock --version
 test -r /etc/pam.d/swaylock
 
-# For testing, use a autounlock as fallback
-sleep 15 && loginctl unlock-session self
+loginctl lock-session self
 ```
 
 ## Enable swap

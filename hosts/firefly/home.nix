@@ -67,6 +67,15 @@ in
 
   programs.zsh.shellAliases.devbox-proxy = "source ${lib.getExe devboxProxy}";
 
+  services.hypridle = {
+    enable = true;
+    systemdTarget = "hyprland-session.target";
+    settings.general = {
+      lock_cmd = config.roles.desktop.noctalia.externalLockCommand;
+      inhibit_sleep = 0;
+    };
+  };
+
   home.packages = builtins.attrValues {
     inherit (pkgs)
       stackit-cli

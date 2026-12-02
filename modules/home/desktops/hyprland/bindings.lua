@@ -45,12 +45,20 @@ local function submap(name)
   return hl.dsp.submap(name)
 end
 
+local clear_notification_command = "noctalia msg notification-clear-active"
+
 local function clear_notification()
-  return exec("noctalia msg notification-clear-active")
+  return exec(clear_notification_command)
 end
 
 local function one_shot(keys, dispatcher, description)
   bind(keys, sequence(clear_notification(), dispatcher, submap("reset")), description)
+end
+
+local function capture(keys, command, description)
+  -- Noctalia's toast exit animation continues after the clear command returns.
+  local capture_command = clear_notification_command .. " && sleep 0.3 && " .. command
+  bind(keys, sequence(exec(capture_command), submap("reset")), description)
 end
 
 local function exit_mode(keys)
@@ -163,17 +171,9 @@ hl.define_submap("noctalia", function()
   one_shot("M", exec("noctalia msg panel-toggle control-center system"), "Open system monitor")
   one_shot("V", exec("noctalia msg panel-toggle clipboard"), "Open clipboard")
   one_shot("C", exec("noctalia msg panel-toggle control-center calendar"), "Open calendar")
-  one_shot("S", exec("noctalia msg screenshot-region"), "Capture region")
-  one_shot("SHIFT + S", exec("noctalia msg screenshot-fullscreen"), "Capture screen")
-  bind(
-    "A",
-    sequence(
-      clear_notification(),
-      exec("sleep 0.1; grim -g \"$(slurp)\" - | satty --filename -"),
-      submap("reset")
-    ),
-    "Capture annotated region"
-  )
+  capture("S", "noctalia msg screenshot-region", "Capture region")
+  capture("SHIFT + S", "noctalia msg screenshot-fullscreen", "Capture screen")
+  capture("A", 'grim -g "$(slurp)" - | satty --filename -', "Capture annotated region")
   exit_mode("RETURN")
   exit_mode("ESCAPE")
 end)

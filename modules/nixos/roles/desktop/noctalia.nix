@@ -28,13 +28,8 @@ in
 
     services.greetd = {
       enable = true;
-      settings = {
-        terminal.vt = 1;
-        default_session = {
-          command = lib.mkForce "${config.services.displayManager.noctalia-greeter.package}/bin/noctalia-greeter-session --";
-          user = "greeter";
-        };
-      };
+      settings.terminal.vt = 1;
+      settings.default_session.user = "greeter";
     };
   };
 }

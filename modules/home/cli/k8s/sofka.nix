@@ -31,6 +31,8 @@ let
       command = "kubectl";
       args = [
         "modify-secret"
+        "--context"
+        "$CONTEXT"
         "-n"
         "$NAMESPACE"
         "$NAME"
@@ -47,6 +49,8 @@ let
       output = "background";
       args = [
         "annotate"
+        "--context"
+        "$CONTEXT"
         "-n"
         "$NAMESPACE"
         "$RESOURCE"
@@ -62,6 +66,8 @@ let
       output = "background";
       args = [
         "annotate"
+        "--context"
+        "$CONTEXT"
         "$RESOURCE"
         "$NAME"
         "gardener.cloud/operation=reconcile"
@@ -75,6 +81,8 @@ let
       output = "background";
       args = [
         "annotate"
+        "--context"
+        "$CONTEXT"
         "-n"
         "$NAMESPACE"
         "$RESOURCE"
@@ -104,6 +112,8 @@ let
       command = "kubectl";
       args = [
         "annotate"
+        "--context"
+        "$CONTEXT"
         "-n"
         "$NAMESPACE"
         "$RESOURCE"
