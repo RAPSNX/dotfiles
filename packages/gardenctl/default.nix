@@ -5,16 +5,21 @@
 }:
 buildGoModule rec {
   pname = "gardenctl";
-  version = "2.13.0";
+  version = "2.20.0";
 
   src = fetchFromGitHub {
     owner = "gardener";
     repo = "gardenctl-v2";
     rev = "v${version}";
-    hash = "sha256-hdXOgzRO3Nq81n8YH/RFWHTTR7TNXAw2RnDWOxNHySU=";
+    hash = "sha256-8SM0ffULYmqpMv17LkRsxNWf0szU9z77Eot6BykjxOI=";
   };
 
-  vendorHash = "sha256-xscuOXZcOPOeWROFnSCYUO8AZ6GfQAwjzRVAtbSrsR4=";
+  vendorHash = "sha256-fEOZK1ci37gFUkbnx7J3ThhgtNMr36xZfu4DkyE7/IA=";
+
+  postPatch = ''
+    substituteInPlace pkg/cmd/version/version.go \
+      --replace-fail '"short", o.Short,' '"short", true,'
+  '';
 
   subPackages = [ "/" ];
 

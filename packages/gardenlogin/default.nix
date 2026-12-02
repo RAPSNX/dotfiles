@@ -5,15 +5,20 @@
 }:
 buildGoModule rec {
   pname = "gardenlogin";
-  version = "0.8.0";
+  version = "0.12.0";
 
   src = fetchFromGitHub {
     owner = "gardener";
     repo = "gardenlogin";
     rev = "v${version}";
-    hash = "sha256-Qb++u6Mug1NPGxp2iAtAy34m7eukE0vVPRc6h7OXeQ0=";
+    hash = "sha256-IOy0FqEXYEkg7R0jxP1k79CZ7pGag3Q4jNJICom/5yU=";
   };
-  vendorHash = "sha256-/0oZkLhKyHmHf+nfIU6fp0Cf24vxLYXmeWc+q8rz3s0=";
+  vendorHash = "sha256-pwzUIke4Lqoz9rPz9Pn/+9etolKv1sRDs3Tm+U/rVRE=";
+
+  postPatch = ''
+    substituteInPlace cmd/version.go \
+      --replace-fail '"short", o.Short,' '"short", true,'
+  '';
 
   env.CGO_ENABLED = 0;
 
