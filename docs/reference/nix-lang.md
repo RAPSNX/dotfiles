@@ -159,7 +159,7 @@ The `/etc/nix/nix.conf` must be configured:
 extra-substituters = https://noctalia.cachix.org
 # output of `nix config show trusted-substituters`
 trusted-substituters = https://noctalia.cachix.org
-# output of `nix config show trusted-public-keys` 
+# output of `nix config show trusted-public-keys`
 extra-trusted-public-keys = noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=
 
 # restart the nix daemon
