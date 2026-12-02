@@ -109,18 +109,6 @@ Comma-separated list of URLs:
 *://*.google.com/*, *://chat.ske.eu01.stackit.cloud/*
 ```
 
-### Application memory containment
-
-Ubuntu's systemd-oomd monitors memory pressure for the user session. When
-Noctalia launches Firefox as a systemd user service, Firefox is throttled
-above 10 GB of RAM and capped at 14 GB of RAM and 1 GB of swap.
-
-```bash
-oomctl dump
-systemctl --user show '<firefox-unit>' \
-  -p MemoryHigh -p MemoryMax -p MemorySwapMax
-```
-
 ### GTK Theme
 
 `nwg-look` is used to configure theme in multiple locations.

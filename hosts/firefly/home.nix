@@ -114,13 +114,7 @@ in
 
   xdg = {
     configFile = {
-      "systemd/user/app-firefox@.service.d/60-memory-limits.conf".text = ''
-        [Service]
-        MemoryHigh=10G
-        MemoryMax=14G
-        MemorySwapMax=1G
-      '';
-
+      # Use Noctalia's network controls in Hyprland and keep Ubuntu's KDE/GNOME exclusions.
       "autostart/nm-applet.desktop".text = ''
         [Desktop Entry]
         Type=Application
@@ -135,17 +129,16 @@ in
         X-Ubuntu-Gettext-Domain=nm-applet
       '';
 
+      # Keep Blueman available in GNOME and use Noctalia's Bluetooth controls in Hyprland.
       "autostart/blueman.desktop".text = ''
         [Desktop Entry]
         Type=Application
         Name=Blueman Applet
-        Comment=Blueman Bluetooth Manager
-        Icon=blueman
         Exec=blueman-applet
-        Terminal=false
         NotShowIn=Hyprland;
       '';
 
+      # Keep Ubuntu's update notifier in GNOME and suppress it in Hyprland.
       "autostart/update-notifier.desktop".text = ''
         [Desktop Entry]
         Type=Application
@@ -160,7 +153,7 @@ in
       '';
     };
 
-    # Wayland session definition for display managers
+    # Give Ubuntu's GDM a session entry for Home Manager's start-hyprland wrapper.
     dataFile."wayland-sessions/hyprland-nix.desktop".text = ''
       [Desktop Entry]
       Name=Hyprland (Nix)
