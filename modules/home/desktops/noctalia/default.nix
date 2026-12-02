@@ -8,6 +8,8 @@
 let
   cfg = config.roles.desktop.noctalia;
   inherit (cfg) externalLockCommand;
+  snippetFile = config.programs.pet.settings.General.snippetfile or null;
+  snippetsEnabled = snippetFile != null;
   hyprctl =
     if config.roles.desktop.hyprland.configOnly then
       "/usr/bin/hyprctl"
@@ -94,6 +96,9 @@ in
     }
     // lib.optionalAttrs cfg.systemLoad.enable {
       "noctalia/plugins/system-load".source = ./plugins/system-load;
+    }
+    // lib.optionalAttrs snippetsEnabled {
+      "noctalia/plugins/snippets".source = ./plugins/snippets;
     };
 
     home.packages = lib.optionals cfg.systemLoad.enable [
@@ -116,16 +121,29 @@ in
         accessibility.ui_scale = 1.0;
 
         plugins = {
-          enabled = [ "rapsnx/hypr-submap" ] ++ lib.optional cfg.systemLoad.enable "rapsnx/system-load";
+          enabled = [
+            "rapsnx/hypr-submap"
+          ]
+          ++ lib.optional cfg.systemLoad.enable "rapsnx/system-load"
+          ++ lib.optional snippetsEnabled "rapsnx/snippets";
         };
 
-        plugin_settings = lib.optionalAttrs cfg.systemLoad.enable {
-          "rapsnx/system-load".collector = lib.getExe (
-            pkgs.writeShellScriptBin "noctalia-process-snapshot" ''
-              exec ${lib.getExe pkgs.python3} ${./plugins/system-load/collector.py} --snapshot "$@"
-            ''
-          );
-        };
+        plugin_settings =
+          lib.optionalAttrs cfg.systemLoad.enable {
+            "rapsnx/system-load".collector = lib.getExe (
+              pkgs.writeShellScriptBin "noctalia-process-snapshot" ''
+                exec ${lib.getExe pkgs.python3} ${./plugins/system-load/collector.py} --snapshot "$@"
+              ''
+            );
+          }
+          // lib.optionalAttrs snippetsEnabled {
+            "rapsnx/snippets".search_command = toString (
+              pkgs.writeShellScript "noctalia-snippet-search" ''
+                exec ${lib.getExe pkgs.python3} ${./plugins/snippets/search.py} \
+                  ${lib.escapeShellArg snippetFile} "$@"
+              ''
+            );
+          };
 
         shell = import ./settings/shell.nix {
           inherit sessionActions;

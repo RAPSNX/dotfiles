@@ -3,12 +3,15 @@
   config,
   ...
 }:
+let
+  sensitiveSnippetFile = "${config.home.homeDirectory}/Nextcloud/Home/Sensitive/pet/snippet.toml";
+in
 {
   programs.pet = {
     enable = true;
     settings = {
       General = lib.mkForce {
-        snippetfile = "${config.home.homeDirectory}/Projects/rapsnx/dotfiles/extra/snippet.toml";
+        snippetfile = sensitiveSnippetFile;
         selectcmd = "fzf --ansi";
         color = true;
       };

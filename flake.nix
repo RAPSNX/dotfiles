@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     neonix = {
-      url = "github:rapsnx/neonix/fancy";
+      url = "github:rapsnx/neonix";
     };
     krewfile = {
       url = "github:brumhard/krewfile";

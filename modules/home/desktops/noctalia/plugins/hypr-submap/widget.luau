@@ -1,18 +1,15 @@
 local MODES = {
   resize = {
     glyph = "arrows-maximize",
-    label = "MODE: RESIZE",
-    tooltip = "MODE: RESIZE — [H/J/K/L] Resize  [Shift+H/J/K/L] Fine  [Esc/Enter] Exit",
+    keymap = "H/J/K/L Resize · Shift+H/J/K/L Fine · Esc/Enter Exit",
   },
   windows = {
     glyph = "app-window",
-    label = "MODE: WINDOWS",
-    tooltip = "MODE: WINDOWS — [Q/W/E/R] Move to WS  [B] Toggle Firefox  [Esc/Enter] Exit",
+    keymap = "Q/W/E/R Move to 1/2/3/4 · B Toggle Firefox · Esc/Enter Exit",
   },
   noctalia = {
     glyph = "sparkles",
-    label = "MODE: NOCTALIA",
-    tooltip = "MODE: NOCTALIA — [n] Notifications  [m] System  [v] Clipboard  [c] Calendar  [s] Region  [S] Full  [a] Annotate",
+    keymap = "N Alerts · M System · V Clipboard · C Calendar · S Region · Shift+S Full · A Annotate · Esc/Enter Exit",
   },
 }
 
@@ -31,15 +28,17 @@ local function applySubmap(mode)
   end
 
   currentSubmap = mode
+  local title = "MODE: " .. string.upper(mode)
   local modeInfo = MODES[string.lower(mode)]
   if modeInfo then
+    local text = title .. " — " .. modeInfo.keymap
     barWidget.setGlyph(modeInfo.glyph)
-    barWidget.setText(modeInfo.label)
-    barWidget.setTooltip(modeInfo.tooltip)
+    barWidget.setText(text)
+    barWidget.setTooltip(text)
   else
     barWidget.setGlyph("command")
-    barWidget.setText("MODE: " .. string.upper(mode))
-    barWidget.setTooltip("MODE: " .. string.upper(mode) .. " — [Esc/Enter] Exit")
+    barWidget.setText(title)
+    barWidget.setTooltip(title .. " — Esc/Enter Exit")
   end
   barWidget.setVisible(true)
 end

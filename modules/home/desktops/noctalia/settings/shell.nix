@@ -32,11 +32,12 @@
     };
   };
   launcher = {
+    layout = "simple";
     categories = false;
     show_icons = true;
     show_app_origin_indicator = false;
     show_app_actions = false;
-    compact = true;
+    compact = false;
     sort_by_usage = true;
     provider_prefix = "/";
     providers = {

@@ -48,11 +48,13 @@
           outputs = [
             {
               criteria = "LTM RallyBar Mini 0x88888800";
+              position = "0,0";
               mode = "1920x1080@60.00Hz";
               scale = 1.0;
             }
             {
               criteria = "eDP-1";
+              position = "1920,0";
               mode = "1920x1200@60.00Hz";
               scale = 1.0;
             }

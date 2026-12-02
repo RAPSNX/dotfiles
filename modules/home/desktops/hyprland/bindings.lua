@@ -126,7 +126,8 @@ bind("SUPER + SHIFT + M", move({ workspace = "special:aux" }), "Move window to a
 
 bind("SUPER + Z", exec("mumble rpc togglemute"), "Toggle Mumble mute")
 bind("SUPER + SHIFT + Z", exec("mumble rpc toggledeaf"), "Toggle Mumble deafen")
-bind("SUPER + period", exec("noctalia msg panel-toggle launcher /emo"), "Open emoji launcher")
+bind("SUPER + S", exec('noctalia msg panel-toggle launcher "/snip "'), "Open snippets")
+bind("SUPER + period", exec('noctalia msg panel-toggle launcher "/emo "'), "Open emoji launcher")
 bind("SUPER + SHIFT + I", exec("systemctl restart --user kanshi.service"), "Restart Kanshi")
 
 bind("SUPER + mouse:272", hl.dsp.window.drag(), "Move window with mouse", { mouse = true })
