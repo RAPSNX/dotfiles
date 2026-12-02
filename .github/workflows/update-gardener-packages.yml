@@ -1,0 +1,54 @@
+name: Update Gardener packages
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: gardener-package-updates
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+
+      - name: Update and build packages
+        run: |
+          nix run --inputs-from . nixpkgs#nix-update -- --flake gardenctl
+          nix run --inputs-from . nixpkgs#nix-update -- --flake gardenlogin
+          if ! git diff --quiet -- packages/gardenctl/default.nix packages/gardenlogin/default.nix; then
+            nix build --no-link --print-build-logs .#gardenctl .#gardenlogin
+          fi
+
+      - name: Open or update the release PR
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          branch: automation/gardener-package-updates
+          delete-branch: true
+          add-paths: |
+            packages/gardenctl/default.nix
+            packages/gardenlogin/default.nix
+          commit-message: "chore(packages): update Gardener tools"
+          title: "chore(packages): update Gardener tools"
+          body: |
+            Updated the package versions, source hashes and Go vendor hashes with nix-update.
+            Both packages built successfully before this PR was opened or updated.
+
+            - [Gardenctl release notes](https://github.com/gardener/gardenctl-v2/releases)
+            - [Gardenlogin release notes](https://github.com/gardener/gardenlogin/releases)
