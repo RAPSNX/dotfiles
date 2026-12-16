@@ -36,12 +36,9 @@
       };
 
       history = {
-        expireDuplicatesFirst = true;
-        ignoreDups = true;
-        ignoreSpace = true;
-        save = 1000000000;
-        size = 1000000000;
-        share = true;
+        save = 0;
+        share = false;
+        size = 10000;
       };
 
       initContent = lib.mkMerge [

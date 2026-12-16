@@ -125,6 +125,23 @@
         "type": "github"
       }
     },
+    "gitleaks-rules": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1773330037,
+        "narHash": "sha256-l+T0nmsZcFV+OCZZzW6emtGJKsPwAZSPeOi23LkBHRM=",
+        "owner": "gitleaks",
+        "repo": "gitleaks",
+        "rev": "83d9cd684c87d95d656c1458ef04895a7f1cbd8e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "gitleaks",
+        "ref": "v8.30.1",
+        "repo": "gitleaks",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -492,6 +509,7 @@
       "inputs": {
         "catppuccin": "catppuccin",
         "disko": "disko",
+        "gitleaks-rules": "gitleaks-rules",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "krewfile": "krewfile",

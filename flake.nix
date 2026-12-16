@@ -26,6 +26,10 @@
       url = "github:cachix/pre-commit-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    gitleaks-rules = {
+      url = "github:gitleaks/gitleaks/v8.30.1";
+      flake = false;
+    };
     nixos-hardware.url = "github:nixos/nixos-hardware/master";
     catppuccin.url = "github:catppuccin/nix";
 
