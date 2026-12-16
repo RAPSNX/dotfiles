@@ -50,14 +50,19 @@
       ];
 
       settings = {
+        gpg.format = "ssh";
         user = {
           name = "RAPSNX";
+          signingKey = "${config.home.homeDirectory}/.ssh/git-signing";
           inherit (config.roles) email;
         };
 
         credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
         commit = {
-          gpgsign = false;
+          gpgsign = true;
+        };
+        tag = {
+          gpgsign = true;
         };
         fetch.prune = true;
         init = {
@@ -71,6 +76,16 @@
         url = {
           # Fix for go mod tidy: use correct ssh url for azure
           "git@ssh.dev.azure.com:v3".insteadOf = "https://dev.azure.com";
+          # Pull GitHub over HTTPS and push over SSH.
+          "https://github.com/".insteadOf = [
+            "git@github.com:"
+            "ssh://git@github.com/"
+          ];
+          "git@github.com:".pushInsteadOf = [
+            "https://github.com/"
+            "git@github.com:"
+            "ssh://git@github.com/"
+          ];
         };
         push.autoSetupRemote = true;
         delta = {
