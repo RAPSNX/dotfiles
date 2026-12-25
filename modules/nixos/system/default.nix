@@ -12,5 +12,6 @@
   catppuccin = {
     enable = lib.mkDefault true;
     autoEnable = lib.mkDefault false;
+    cache.enable = true;
   };
 }

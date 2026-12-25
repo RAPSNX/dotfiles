@@ -12,5 +12,7 @@ in
     ".ssh/swiss.pub".source = linkFromSensitiveSsh "${sensitiveSshDir}/swiss.pub";
     ".ssh/yubi".source = linkFromSensitiveSsh "${sensitiveSshDir}/yubi";
     ".ssh/yubi.pub".source = linkFromSensitiveSsh "${sensitiveSshDir}/yubi.pub";
+    ".ssh/git-signing".source = linkFromSensitiveSsh "${sensitiveSshDir}/swiss-signing";
+    ".ssh/git-signing.pub".source = linkFromSensitiveSsh "${sensitiveSshDir}/swiss-signing.pub";
   };
 }

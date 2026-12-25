@@ -1,11 +1,13 @@
 {
   lib,
   config,
+  mylib,
   pkgs,
   ...
 }:
 let
   cfg = config.hostConfig.roles.desktop;
+  desktopFonts = mylib.desktopFonts pkgs;
 in
 {
   config = lib.mkIf cfg {
@@ -13,10 +15,7 @@ in
     fonts = {
       enableDefaultPackages = false;
       fontDir.enable = true;
-      packages = builtins.attrValues {
-        inherit (pkgs) joypixels;
-        inherit (pkgs.nerd-fonts) caskaydia-cove fira-code jetbrains-mono;
-      };
+      inherit (desktopFonts) packages;
 
       fontconfig = {
         antialias = true;
@@ -30,9 +29,7 @@ in
           rgba = "rgb";
           lcdfilter = "light";
         };
-        defaultFonts = {
-          emoji = [ "Joypixels" ];
-        };
+        inherit (desktopFonts) defaultFonts;
       };
     };
   };

@@ -1,12 +1,14 @@
 {
   lib,
   config,
+  mylib,
   pkgs,
   inputs ? { },
   ...
 }:
 let
   cfg = config.roles.desktop.noctalia;
+  desktopFonts = mylib.desktopFonts pkgs;
   inherit (cfg) externalLockCommand;
   snippetFile = config.programs.pet.settings.General.snippetfile or null;
   snippetsEnabled = snippetFile != null;
@@ -90,6 +92,12 @@ in
   config = lib.mkIf cfg.enable {
     home.file.".local/share/wallpapers/dotfiles".source = ../../../../extra/wallpapers;
 
+    nixpkgs.config.joypixels.acceptLicense = true;
+    fonts.fontconfig = {
+      enable = true;
+      inherit (desktopFonts) defaultFonts;
+    };
+
     xdg.dataFile = {
       "noctalia/plugins/hypr-submap/plugin.toml".source = ./plugins/hypr-submap/plugin.toml;
       "noctalia/plugins/hypr-submap/widget.luau".source = ./plugins/hypr-submap/widget.luau;
@@ -101,11 +109,13 @@ in
       "noctalia/plugins/snippets".source = ./plugins/snippets;
     };
 
-    home.packages = lib.optionals cfg.systemLoad.enable [
-      (pkgs.writeShellScriptBin "firefly-system-capture" ''
-        exec ${lib.getExe pkgs.python3} ${./plugins/system-load/collector.py} "$@"
-      '')
-    ];
+    home.packages =
+      desktopFonts.packages
+      ++ lib.optionals cfg.systemLoad.enable [
+        (pkgs.writeShellScriptBin "firefly-system-capture" ''
+          exec ${lib.getExe pkgs.python3} ${./plugins/system-load/collector.py} "$@"
+        '')
+      ];
 
     programs.noctalia = {
       enable = true;
