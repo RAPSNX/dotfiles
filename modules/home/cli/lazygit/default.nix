@@ -8,7 +8,7 @@
       };
       promptToReturnFromSubprocess = false;
       git = {
-        overrideGpg = false;
+        overrideGpg = true;
         autoFetch = true;
         diffRenderers = [
           {
